@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Modern Storefront</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --color-primary: #4f46e5;
+    --color-primary-light: #6366f1;
+    --color-bg: #f9fafb;
+    --color-card: #ffffff;
+    --color-text: #111827;
+    --color-muted: #6b7280;
+    --radius: .75rem;
+    --shadow: 0 4px 12px rgba(0,0,0,.08);
+    --transition: .3s ease;
+}
+*,
+*::before,
+*::after { box-sizing: border-box; margin:0; padding:0; }
+body {
+    font-family: var(--font-primary);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button {
+    cursor: pointer;
+    border: none;
+    background: var(--color-primary);
+    color: #fff;
+    padding: .6rem 1.2rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: var(--transition);
+}
+button:hover { background: var(--color-primary-light); }
+header {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: #fff;
+    padding: 1rem 2rem;
+    position: sticky;
+    top:0;
+    z-index: 1000;
+}
+.logo { font-size:1.5rem; font-weight:800; }
+nav { display:flex; align-items:center; gap:2rem; }
+nav a { font-weight:500; }
+nav .cart {
+    position:relative;
+    font-size:1.5rem;
+}
+nav .cart::after {
+    content: attr(data-count);
+    position:absolute;
+    top:-.4rem;
+    right:-.6rem;
+    background:#ff5252;
+    color:#fff;
+    font-size:.7rem;
+    width:1.2rem;
+    height:1.2rem;
+    line-height:1.2rem;
+    text-align:center;
+    border-radius:50%;
+    display:none;
+}
+nav .cart[data-count="0"]::after { display:none; }
+nav .cart[data-count]:not([data-count="0"])::after { display:block; }
+.menu-toggle {
+    display:none;
+    background:none;
+    font-size:1.8rem;
+    color:#fff;
+}
+.hero {
+    text-align:center;
+    padding:4rem 2rem;
+    background:linear-gradient(135deg, #e0e7ff, #c7d2fe);
+}
+.hero h1 { font-size:2.5rem; margin-bottom:.5rem; }
+.hero p { font-size:1.1rem; margin-bottom:1.5rem; color:var(--color-muted); }
+.hero .cta {
+    background:var(--color-primary);
+    color:#fff;
+    font-size:1rem;
+    padding:.8rem 2rem;
+}
+section { padding:3rem 2rem; }
+.section-title {
+    text-align:center;
+    margin-bottom:2rem;
+    font-size:2rem;
+    color:var(--color-primary);
+}
+.filters {
+    display:flex;
+    justify-content:center;
+    gap:1rem;
+    margin-bottom:2rem;
+    flex-wrap:wrap;
+}
+.filters button {
+    background:#e5e7eb;
+    color:#111827;
+}
+.filters button.active,
+.filters button:hover {
+    background:var(--color-primary);
+    color:#fff;
+}
+.products {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:1.5rem;
+}
+.card {
+    background:var(--color-card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:var(--transition);
+}
+.card:hover { transform:translateY(-4px); }
+.card img { aspect-ratio:4/3; object-fit:cover; }
+.card-body {
+    flex:1;
+    padding:1rem;
+    display:flex;
+    flex-direction:column;
+    gap:.5rem;
+}
+.card-body h3 { font-size:1.2rem; }
+.price { font-weight:600; color:var(--color-primary); }
+.card-body button {
+    margin-top:auto;
+    width:100%;
+}
+footer {
+    background:#111827;
+    color:#d1d5db;
+    padding:2rem;
+    text-align:center;
+    font-size:.9rem;
+}
+footer a { color:#9ca3af; }
+@media (max-width:768px) {
+    nav { display:none; flex-direction:column; background:#4f46e5; position:absolute; top:100%; left:0; right:0; padding:1rem 2rem; }
+    nav.open { display:flex; }
+    .menu-toggle { display:block; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between;">
+        <div class="logo">🛍️ ShopSphere</div>
+        <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Products</a>
+            <a href="#categories">Categories</a>
+            <a href="#contact">Contact</a>
+            <div class="cart" data-count="0" aria-label="Shopping cart">🛒</div>
+        </nav>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <h1>Discover the Future of Shopping</h1>
+    <p>Curated collections, unbeatable prices, and a seamless experience.</p>
+    <button class="cta">Shop Now</button>
+</section>
+
+<section id="features">
+    <h2 class="section-title">Featured Products</h2>
+
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="electronics">Electronics</button>
+        <button class="filter-btn" data-filter="apparel">Apparel</button>
+        <button class="filter-btn" data-filter="home">Home</button>
+    </div>
+
+    <div class="products">
+        <!-- Card 1 -->
+        <div class="card" data-category="electronics">
+            <img src="https://placehold.co/400x300?text=Headphones" alt="Wireless Headphones">
+            <div class="card-body">
+                <h3>Wireless Headphones</h3>
+                <p class="price">$79.99</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="card" data-category="apparel">
+            <img src="https://placehold.co/400x300?text=Jacket" alt="Stylish Jacket">
+            <div class="card-body">
+                <h3>Stylish Jacket</h3>
+                <p class="price">$129.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="card" data-category="home">
+            <img src="https://placehold.co/400x300?text=Lamp" alt="Modern Lamp">
+            <div class="card-body">
+                <h3>Modern Lamp</h3>
+                <p class="price">$45.50</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="card" data-category="electronics">
+            <img src="https://placehold.co/400x300?text=Smartwatch" alt="Smartwatch">
+            <div class="card-body">
+                <h3>Smartwatch Pro</h3>
+                <p class="price">$199.99</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Card 5 -->
+        <div class="card" data-category="apparel">
+            <img src="https://placehold.co/400x300?text=Sneakers" alt="Running Sneakers">
+            <div class="card-body">
+                <h3>Running Sneakers</h3>
+                <p class="price">$89.99</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Card 6 -->
+        <div class="card" data-category="home">
+            <img src="https://placehold.co/400x300?text=Coffee+Maker" alt="Coffee Maker">
+            <div class="card-body">
+                <h3>Espresso Maker</h3>
+                <p class="price">$149.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer id="contact">
+    <p>© 2026 ShopSphere. All rights reserved.</p>
+    <p>
+        <a href="#">Privacy Policy</a> •
+        <a href="#">Terms of Service</a> •
+        <a href="#">Support</a>
+    </p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Mobile menu toggle
+    const menuBtn = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('nav');
+    menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+
+    // Cart counter
+    const cartIcon = document.querySelector('.cart');
+    let cartCount = 0;
+    const updateCart = () => {
+        cartIcon.setAttribute('data-count', cartCount);
+    };
+
+    // Add to cart buttons
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', () => {
+            cartCount++;
+            updateCart();
+            // Simple feedback
+            btn.textContent = 'Added!';
+            setTimeout(() => btn.textContent = 'Add to Cart', 1200);
+        });
+    });
+
+    // Filter functionality
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Update active state
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const filter = btn.dataset.filter;
+            cards.forEach(card => {
+                const cat = card.dataset.category;
+                const shouldShow = filter === 'all' || cat === filter;
+                card.style.display = shouldShow ? '' : 'none';
+            });
+        });
+    });
+});
+</script>
+</body>
+</html>

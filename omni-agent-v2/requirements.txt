@@ -1,0 +1,9 @@
+# Good news: the core agent has ZERO third-party dependencies.
+# It uses only the Python standard library (urllib, http.server, json).
+# This is deliberate so it runs cleanly on the very new Python 3.14,
+# where some packages don't yet ship compatible wheels.
+#
+# Nothing to install. Just run:  python cli.py
+#
+# (If you later switch the chat provider to the official `openai` SDK or
+#  add `requests`, list them here.)

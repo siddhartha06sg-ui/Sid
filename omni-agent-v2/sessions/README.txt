@@ -1,0 +1,1 @@
+Conversation sessions are stored here as JSON files.
